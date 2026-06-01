@@ -6400,6 +6400,11 @@ type PayoutMethod {
   type: PayoutMethodType
 
   """
+  The currency of this payout method
+  """
+  currency: Currency
+
+  """
   A friendly name for users to easily find their payout methods
   """
   name: String
@@ -25663,9 +25668,14 @@ type Mutation {
     tier: TierReferenceInput
 
     """
-    An Amount to update the order to
+    New amount to charge the contributor, excluding the platform tip. Includes taxes if any.
     """
     amount: AmountInput
+
+    """
+    Platform tip attached to this order
+    """
+    platformTipAmount: AmountInput
   ): Order
 
   """
@@ -27579,6 +27589,11 @@ input PayoutMethodInput {
   The type of payout method (e.g., PayPal, bank transfer)
   """
   type: PayoutMethodType
+
+  """
+  The currency for this payout method
+  """
+  currency: Currency
 }
 
 input ExpenseItemCreateInput {
