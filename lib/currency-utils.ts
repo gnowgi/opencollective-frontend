@@ -28,7 +28,8 @@ function getCurrencySymbolFallback(currency: Currency): string {
 
 export function getCurrencyForCountry(countryISO: string): Currency {
   const country = CurrencyToCountry.find(c => c.countryISO === countryISO);
-  return country ? (country.currencyISO as Currency) : Currency.USD;
+  // India Collective fork: INR-first by design — fall back to INR, not USD.
+  return country ? (country.currencyISO as Currency) : Currency.INR;
 }
 
 export function getCurrencySymbol(currency: Currency): string {

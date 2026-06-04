@@ -1,6 +1,8 @@
 import React, { Fragment } from 'react';
 import { ChevronDown } from '@styled-icons/feather/ChevronDown';
 import { ChevronUp } from '@styled-icons/feather/ChevronUp';
+import { Clock } from '@styled-icons/feather/Clock';
+import { Gift } from '@styled-icons/feather/Gift';
 import { MessageSquare } from '@styled-icons/feather/MessageSquare';
 import { truncate } from 'lodash-es';
 import { FormattedMessage, useIntl } from 'react-intl';
@@ -113,6 +115,33 @@ const KindTag = styled(StyledTag).attrs({
   fontWeight: '600',
 })``;
 
+// India Collective: badge marking a non-monetary (in-kind / volunteer-time) contribution
+const InKindBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #e6f7f1;
+  color: #0c6b58;
+  border-radius: 100px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 8px;
+  vertical-align: middle;
+  white-space: nowrap;
+`;
+
+const InKindContributionBadge = ({ category }) => (
+  <InKindBadge data-cy="transaction-inkind-badge">
+    {category === 'time' ? <Clock size="12px" /> : <Gift size="12px" />}
+    {category === 'time' ? (
+      <FormattedMessage id="Transaction.inKind.time" defaultMessage="Volunteer time" />
+    ) : (
+      <FormattedMessage id="Transaction.inKind.goods" defaultMessage="In-kind" />
+    )}
+  </InKindBadge>
+);
+
 const getExpenseStatusTag = (expense, isRefund, isRefunded) => {
   let expenseStatusLabel;
   if (isRefunded) {
@@ -148,6 +177,8 @@ const TransactionItem = ({ displayActions, collective, transaction }) => {
     createdAt,
     isRefunded,
     isRefund,
+    isInKind,
+    inKindCategory,
   } = transaction;
 
   const { LoggedInUser } = useLoggedInUser();
@@ -225,6 +256,7 @@ const TransactionItem = ({ displayActions, collective, transaction }) => {
                     )}
                   </Span>
                 </ItemTitleWrapper>
+                {isInKind && <InKindContributionBadge category={inKindCategory} />}
                 {isOwnUserProfile && transaction.fromAccount?.isIncognito && (
                   <PrivateInfoIcon className="ml-1 align-bottom text-muted-foreground">
                     <FormattedMessage

@@ -5,6 +5,7 @@ import { isEmail } from 'validator';
 import { Box } from '../components/Grid';
 import { getI18nLink } from '../components/I18nFormatters';
 import Image from '../components/Image';
+import MessageBox from '../components/MessageBox';
 import OpenEmailProviderButton from '../components/OpenEmailProviderButton';
 import Page from '../components/Page';
 import { P } from '../components/Text';
@@ -12,7 +13,10 @@ import { P } from '../components/Text';
 class SignInLinkSent extends Component {
   static async getInitialProps({ res, query = {}, router }) {
     if (query.email) {
-      return { email: query.email };
+      // India Collective: in demo/dev environments email is caught by Mailpit
+      // instead of being delivered. When MAILPIT_URL is set, show a hint so
+      // testers know where to find their magic link. Unset in real-email setups.
+      return { email: query.email, mailpitUrl: process.env.MAILPIT_URL || null };
     }
 
     if (res) {
@@ -26,7 +30,7 @@ class SignInLinkSent extends Component {
   }
 
   render() {
-    const { email } = this.props;
+    const { email, mailpitUrl } = this.props;
     const isValidEmail = email && isEmail(email);
     return (
       <Page title="Login Link Sent" noRobots showFooter={false}>
@@ -45,6 +49,20 @@ class SignInLinkSent extends Component {
             </P>
           )}
           <OpenEmailProviderButton email={email}>{button => <Box mt={3}>{button}</Box>}</OpenEmailProviderButton>
+          {mailpitUrl && (
+            <Box mt={4} maxWidth={520}>
+              <MessageBox type="info" withIcon>
+                <FormattedMessage
+                  defaultMessage="Demo environment: emails aren't delivered to real inboxes. Open the <Link>demo mailbox</Link> to find your sign-in link for {email}."
+                  id="SignIn.MailpitHint"
+                  values={{
+                    email: <strong>{email}</strong>,
+                    Link: getI18nLink({ href: mailpitUrl, openInNewTab: true }),
+                  }}
+                />
+              </MessageBox>
+            </Box>
+          )}
           <P color="black.800" fontSize="16px" fontWeight={500} lineHeight="24px" my={4}>
             <FormattedMessage
               id="SignIn.SuccessDetails"

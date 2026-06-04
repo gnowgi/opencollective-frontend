@@ -198,7 +198,9 @@ export function OrganizationForm({ nextStep, setCreatedAccount }: SignupStepProp
     <FormikZod<CreateOrganizationValuesSchema>
       schema={createOrganizationSchema}
       onSubmit={onSubmit}
-      initialValues={{}}
+      // India Collective fork: India-only by design — default country to India
+      // and currency to INR (the browser-locale effect below is then a no-op).
+      initialValues={{ organization: { countryISO: 'IN', currency: 'INR' } }}
       innerRef={formikRef}
     >
       {({ touched, setFieldValue, isValid }) => (

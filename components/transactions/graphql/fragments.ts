@@ -45,6 +45,8 @@ export const transactionsQueryCollectionFragment = gql`
       createdAt
       isRefunded
       isRefund
+      isInKind
+      inKindCategory
       isOrderRejected
       toAccount {
         id

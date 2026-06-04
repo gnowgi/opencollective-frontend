@@ -16,6 +16,7 @@ import theme from '../lib/theme';
 import defaultColors from '../lib/theme/colors';
 
 import DefaultPaletteStyle from '../components/DefaultPaletteStyle';
+import DemoBanner from '../components/DemoBanner';
 import StripeProviderSSR from '../components/StripeProvider';
 import TwoFactorAuthenticationModal from '../components/two-factor-authentication/TwoFactorAuthenticationModal';
 import { Toaster } from '../components/ui/Toaster';
@@ -214,6 +215,7 @@ class OpenCollectiveFrontendApp extends App {
                             <WorkspaceProvider>
                               <ModalProvider>
                                 <NewsAndUpdatesProvider>
+                                  <DemoBanner />
                                   <Component {...pageProps} />
                                   <Toaster />
                                   <GlobalNewsAndUpdates />
